@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顶石中文 - Capstone Chinese (HSK 7-9)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        zh: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: { 50: '#F5FCFB', 100: '#EAF8F5', 200: '#DCEEEA', 500: '#3BB29D', 600: '#2A9A86', 700: '#207C6B', 800: '#156052' },
+                        ink: { 50: '#F8F9FA', 100: '#F1F3F5', 200: '#E9ECEF', 400: '#CED4DA', 500: '#ADB5BD', 600: '#868E96', 700: '#495057', 900: '#212529' },
+                        surface: '#FCFDFD'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FCFDFD; color: #212529; overflow: hidden; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CED4DA; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ADB5BD; }
+
+        .text-content p {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #212529;
+            margin-bottom: 1.25rem;
+            text-indent: 2em;
+            text-align: justify;
+        }
+
+        ruby { ruby-align: center; ruby-position: over; }
+        rt {
+            font-family: 'Inter', sans-serif; font-size: 0.65rem; color: #2A9A86;
+            font-weight: 500; user-select: none; line-height: 1; opacity: 0; transition: opacity 0.3s;
+        }
+        .mode-learning rt { opacity: 1; }
+        .mode-reading ruby { ruby-position: under; }
+        .mode-reading rt { display: none; }
+
+        .highlight-word {
+            color: #2A9A86; font-weight: 600; border-bottom: 1px dashed #2A9A86;
+            cursor: pointer; padding-bottom: 2px; transition: all 0.2s;
+        }
+        .highlight-word:hover { background-color: #EAF8F5; }
+
+        .blur-reveal { transition: all 0.3s ease; }
+        .mode-review .blur-reveal:not(.revealed) {
+            color: transparent !important; text-shadow: 0 0 10px rgba(33, 37, 41, 0.4);
+            background-color: #EAF8F5; border-radius: 4px; cursor: pointer; user-select: none;
+        }
+        .mode-review .blur-reveal:not(.revealed):hover {
+            text-shadow: 0 0 6px rgba(33, 37, 41, 0.5); background-color: #DCEEEA;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- DATA SCHEMA FOR UNIT 2 ---
+        const database = {
+            courseMetadata: { title: "顶石中文 - Capstone Chinese", level: "HSK 7-9" },
+            units: [
+                {
+                    id: "u2", title: "第2单元 时代篇",
+                    lessons: [
+                        {
+                            id: "u2-l1", title: "课文一：融不进的城市,回不去的农村",
+                            sections: [
+                                {
+                                    id: "u2-l1-s1", type: "pre-reading", title: "课前思考 (Khởi động)", icon: "lightbulb",
+                                    content: [
+                                        "1. 你喜欢住在城市还是农村？为什么？",
+                                        "2. 你们国家城乡居民的差别大吗？体现在哪些方面？",
+                                        "3. 政府是否有责任缩小区域间发展的不平衡？"
+                                    ]
+                                },
+                                {
+                                    id: "u2-l1-s2", type: "text", title: "课文正文 (Bài khóa)", icon: "book-open-text",
+                                    content: `
+                                        <h2 class="text-2xl font-bold font-zh mb-8 text-ink-900 text-center !indent-0">融不进的城市，回不去的农村</h2>
+                                        <p>他们，是一群跨入工业文明的<ruby class='highlight-word' data-word='庄稼人'>庄稼人<rt>zhuāngjia rén</rt></ruby>的后代；他们，是游离在城市和农村之间、面临边缘化的群体。当他们身为“农民工一代”的父辈渐渐退出城市舞台，他们陆续<ruby class='highlight-word' data-word='涌入'>涌入<rt>yǒngrù</rt></ruby>大大小小的城市——在原本不属于他们的<ruby class='highlight-word' data-word='高楼大厦'>高楼大厦<rt>gāolóu-dàshà</rt></ruby>间寻梦。</p>
+                                        <p>他们，有着一个共同的名字：新生代农民工。</p>
+                                        <p class="font-bold">他们离“新市民”还有多远？</p>
+                                        <p><ruby class='highlight-word' data-word='繁华'>繁华<rt>fánhuá</rt></ruby>的大都市有着先进的教育、发达的医疗、无数的机会……是多少农民工向往的“圣地”。目前，外出打工的人数约有2.7亿，在这当中，80后、90后的新生代农民工居多，大约有1个亿。</p>
+                                        <p>他们十几岁时就背井离乡，想通过自己的努力<ruby class='highlight-word' data-word='变身'>变身<rt>biànshēn</rt></ruby>“城市人”。然而，当他们想要融入城市的时候，才发现作为一个外乡人，<ruby class='highlight-word' data-word='纵然'>纵然<rt>zòngrán</rt></ruby>使出<ruby class='highlight-word' data-word='浑身解数'>浑身解数<rt>húnshēn-xièshù</rt></ruby>，在繁华都市的边缘，也难免感到诸多无奈与<ruby class='highlight-word' data-word='彷徨'>彷徨<rt>pánghuáng</rt></ruby>。</p>
+                                        <p><ruby class='highlight-word' data-word='望尘莫及'>望尘莫及<rt>wàngchén-mòjí</rt></ruby>的房价、高昂的生活成本，没有稳定的工作也没有社会保障，自己买不起城里的房、孩子上不了城里的学校……不少人都在徘徊、困惑和迷茫。要不回家算了？可为了心里残留的那份理想与希望，或仅仅是为了面子，多数人还在坚持着。</p>
+                                        <p>他们希望经过几年甚至十几年的辛苦奋斗，融入这座城市，让下一代告别祖辈“面朝黄土背朝天”的生活。理想<ruby class='highlight-word' data-word='固然'>固然<rt>gùrán</rt></ruby>很丰满，可现实却很骨感……</p>
+                                        <p class="font-bold">农村：不想回还是不能回？</p>
+                                        <p>农村是他们的根，是<ruby class='highlight-word' data-word='承载'>承载<rt>chéngzǎi</rt></ruby>着他们童年回忆的地方。但是随着农村城镇化的建设，家里的房子<ruby class='highlight-word' data-word='拆迁'>拆迁<rt>chāiqiān</rt></ruby>了，童年爬过的大树不见了，当年玩耍的小河堆满垃圾，农村“田园牧歌式”的生活不复存在。</p>
+                                        <p>在外务工的年轻人，很多都是<ruby class='highlight-word' data-word='逢年过节'>逢年过节<rt>féngnián-guòjié</rt></ruby>时才回家一趟，待上四五天便匆匆返回城市。他们并非对<ruby class='highlight-word' data-word='务农'>务农<rt>wùnóng</rt></ruby><ruby class='highlight-word' data-word='一窍不通'>一窍不通<rt>yīqiào-bùtōng</rt></ruby>，但返乡后就是不愿呆在农村，哪怕在城镇租房居住，也不想再接触农村，不想再拿起农具从事农业生产。</p>
+                                        <p>农村的基础设施相对落后，教育、医疗等公共性服务相对薄弱，况且农业生产高投入、低回报，效益不彰，这都是<ruby class='highlight-word' data-word='不争'>不争<rt>bùzhēng</rt></ruby>的事实。而他们自己，也因为在城市多年的<ruby class='highlight-word' data-word='打拼'>打拼<rt>dǎpīn</rt></ruby>而习惯了城市的生活，已经不想再回归农村了。</p>
+                                        <p class="font-bold">新生代农民工之困该如何破解？</p>
+                                        <p>未来在哪里？对这一问题的回答，第一代农民工和新生代农民工有着显著的差异。对大多数第一代农民工而言，他们清楚地知道自己只是城市的“<ruby class='highlight-word' data-word='过客'>过客<rt>guòkè</rt></ruby>”，他们来自农村，<ruby class='highlight-word' data-word='归宿'>归宿<rt>guīsù</rt></ruby>也在农村，想赚了钱后回农村“<ruby class='highlight-word' data-word='落叶归根'>落叶归根<rt>luòyè-guīgēn</rt></ruby>”。对于新生代农民工来说，他们向往城市，却不被城市所接纳；根在农村，却对农村<ruby class='highlight-word' data-word='日益'>日益<rt>rìyì</rt></ruby><ruby class='highlight-word' data-word='疏远'>疏远<rt>shūyuǎn</rt></ruby>。他们<ruby class='highlight-word' data-word='进退两难'>进退两难<rt>jìntuì-liǎngnán</rt></ruby>，不知道自己的未来在哪里！</p>
+                                        <p>从现实角度看，要想在城里定居，新生代农民工在劳有所得、住有所居、病有所医等方面还面临着诸多障碍。无论是宏观的国家政策层面，还是每一个具体的解决方案，都仍然存在许多有形无形的<ruby class='highlight-word' data-word='壁垒'>壁垒<rt>bìlěi</rt></ruby>，还有很多<ruby class='highlight-word' data-word='瓶颈'>瓶颈<rt>píngjǐng</rt></ruby><ruby class='highlight-word' data-word='亟待'>亟待<rt>jídài</rt></ruby>打破。</p>
+                                        <p>破解新生代农民工融入城市的难题，需要全社会的共同努力。</p>
+                                        <p>首先，政府要将农民工群体<ruby class='highlight-word' data-word='纳入'>纳入<rt>nàrù</rt></ruby>城市经济社会发展规划和公共政策体系，在教育、住房、卫生、交通等公共服务方面加大财政投入，让新生代农民工能够共享城市发展带来的<ruby class='highlight-word' data-word='红利'>红利<rt>hónglì</rt></ruby>。</p>
+                                        <p>其次，城市居民要不断提升认同与接纳程度，给他们以温暖和关注，莫让他们遭受冷漠的社会歧视。此外，新生代农民工自己也要<ruby class='highlight-word' data-word='量力而行'>量力而行<rt>liànglì-érxíng</rt></ruby>，选准<ruby class='highlight-word' data-word='适宜'>适宜<rt>shìyí</rt></ruby>发展的地方<ruby class='highlight-word' data-word='安居乐业'>安居乐业<rt>ānjū-lèyè</rt></ruby>。这样一来，他们才不会在<ruby class='highlight-word' data-word='偌大'>偌大<rt>ruòdà</rt></ruby>的城市中迷失自己。</p>
+                                    `
+                                },
+                                {
+                                    id: "u2-l1-s3", type: "vocabulary", title: "核心词汇与成语 (Từ vựng & Thành ngữ)", icon: "translate",
+                                    items: [
+                                        { word: "庄稼人", pinyin: "zhuāngjia rén", type: "danh từ", meaning_vi: "người nông dân", meaning_zh: "种庄稼的人；农民。", usage: "Chỉ người làm ruộng, người nông thôn nói chung.", nuance: "Mang sắc thái bình dị, mộc mạc.", examples: [{ zh: "他们，是一群跨入工业文明的庄稼人的后代。", vi: "Họ, là thế hệ hậu duệ của những người nông dân bước vào nền văn minh công nghiệp.", py: "Tāmen, shì yì qún kuàrù gōngyè wénmíng de zhuāngjia rén de hòudài." }] },
+                                        { word: "涌入", pinyin: "yǒngrù", type: "động từ", meaning_vi: "tràn vào, đổ xô vào", meaning_zh: "大量进入。", usage: "一批批的人潮涌入 (từng dòng người đổ xô vào).", nuance: "Diễn tả số lượng lớn, mạnh mẽ như dòng nước.", examples: [{ zh: "他们陆续涌入大大小小的城市。", vi: "Họ lần lượt đổ xô vào các thành phố lớn nhỏ.", py: "Tāmen lùxù yǒngrù dàdà-xiǎoxiǎo de chéngshì." }] },
+                                        { word: "繁华", pinyin: "fánhuá", type: "tính từ", meaning_vi: "phồn hoa, sầm uất", meaning_zh: "（城镇、街市）繁荣热闹。", usage: "繁华的都市 (Đô thị phồn hoa), 商业街 (Khu phố thương mại).", nuance: "Mô tả sự phát triển rực rỡ của kinh tế, cảnh vật.", examples: [{ zh: "繁华的大都市有着先进的教育、发达的医疗。", vi: "Các siêu đô thị phồn hoa có giáo dục tiên tiến, y tế phát triển.", py: "Fánhuá de dà dūshì yǒuzhe xiānjìn de jiàoyù, fādá de yīliáo." }] },
+                                        { word: "纵然", pinyin: "zòngrán", type: "liên từ", meaning_vi: "cho dù, dù cho", meaning_zh: "即使。", usage: "Thường dùng trong văn viết, đi với 也 (dù... cũng...).", nuance: "Trang trọng hơn 即使.", examples: [{ zh: "纵然使出浑身解数，也难免感到诸多无奈与彷徨。", vi: "Cho dù tung ra hết mọi khả năng, cũng khó tránh khỏi vô số sự bất đắc dĩ và bàng hoàng.", py: "Zòngrán shǐchū húnshēn-xièshù, yě nánmiǎn gǎndào zhūduō wúnài yǔ pánghuáng." }] },
+                                        { word: "彷徨", pinyin: "pánghuáng", type: "động từ", meaning_vi: "bàng hoàng, do dự", meaning_zh: "犹疑不决；不知所措。", usage: "彷徨失措 (do dự luống cuống).", nuance: "Miêu tả trạng thái mất phương hướng.", examples: [{ zh: "在繁华都市的边缘，也难免感到诸多无奈与彷徨。", vi: "Ở rìa của đô thị phồn hoa, cũng khó tránh khỏi vô vàn bất đắc dĩ và do dự mất phương hướng.", py: "Zài fánhuá dūshì de biānyuán, yě nánmiǎn gǎndào zhūduō wúnài yǔ pánghuáng." }] },
+                                        { word: "固然", pinyin: "gùrán", type: "liên từ", meaning_vi: "dĩ nhiên, tuy rằng", meaning_zh: "表示承认某个事实，引起下文转折。", usage: "固然... 但是/可... (tuy rằng... nhưng...).", nuance: "Công nhận 1 sự thực khách quan trước khi chuyển ý.", examples: [{ zh: "理想固然很丰满，可现实却很骨感。", vi: "Lý tưởng dĩ nhiên rất đầy đặn, nhưng hiện thực lại rất gầy gò (tàn khốc).", py: "Lǐxiǎng gùrán hěn fēngmǎn, kě xiànshí què hěn gǔgǎn." }] },
+                                        { word: "承载", pinyin: "chéngzǎi", type: "động từ", meaning_vi: "chuyên chở, gánh vác", meaning_zh: "承担或寄托。", usage: "承载回忆 (chuyên chở ký ức), 承载压力 (gánh vác áp lực).", nuance: "Dùng cho cả nghĩa đen (trọng lượng) và bóng (trách nhiệm, tình cảm).", examples: [{ zh: "农村是他们的根，是承载着他们童年回忆的地方。", vi: "Nông thôn là cội rễ của họ, là nơi chứa đựng (chuyên chở) những ký ức tuổi thơ của họ.", py: "Nóngcūn shì tāmen de gēn, shì chéngzǎizhe tāmen tóngnián huíyì de dìfāng." }] },
+                                        { word: "拆迁", pinyin: "chāiqiān", type: "động từ", meaning_vi: "tháo dỡ và di dời", meaning_zh: "因建设需要，拆除单位或居民房屋，使迁往别处。", usage: "Thuật ngữ rất phổ biến trong xây dựng, quy hoạch.", nuance: "Chỉ hoạt động quy hoạch của nhà nước.", examples: [{ zh: "家里的房子拆迁了，童年爬过的大树不见了。", vi: "Ngôi nhà ở quê đã bị giải tỏa, cái cây lớn từng trèo lúc nhỏ đã không còn nữa.", py: "Jiālǐ de fángzi chāiqiān le, tóngnián páguò de dà shù bú jiàn le." }] },
+                                        { word: "务农", pinyin: "wùnóng", type: "động từ", meaning_vi: "làm nông", meaning_zh: "从事农业生产。", usage: "回乡务农 (về quê làm nông).", nuance: "Từ vựng trang trọng.", examples: [{ zh: "他们并非对务农一窍不通，但返乡后就是不愿呆在农村。", vi: "Không phải họ mù tịt về làm nông, mà là sau khi về quê họ chỉ là không muốn ở lại nông thôn.", py: "Tāmen bìngfēi duì wùnóng yīqiào-bùtōng, dàn fǎnxiāng hòu jiùshì bú yuàn dāi zài nóngcūn." }] },
+                                        { word: "打拼", pinyin: "dǎpīn", type: "động từ", meaning_vi: "lăn lộn, phấn đấu", meaning_zh: "努力去干；拼搏。", usage: "为生活而打拼 (phấn đấu vì cuộc sống).", nuance: "Khẩu ngữ, mang ý nghĩa nỗ lực vất vả hết mình.", examples: [{ zh: "因为在城市多年的打拼而习惯了城市的生活。", vi: "Bởi vì nhiều năm lăn lộn ở thành phố nên đã quen với cuộc sống đô thị.", py: "Yīnwèi zài chéngshì duō nián de dǎpīn ér xíguàn le chéngshì de shēnghuó." }] },
+                                        { word: "日益", pinyin: "rìyì", type: "phó từ", meaning_vi: "ngày càng", meaning_zh: "程度一天比一天加深/一天比一天更加。", usage: "日益严重 (ngày càng nghiêm trọng), 日益疏远 (ngày càng xa lánh).", nuance: "Dùng trong văn viết, thể hiện sự thay đổi liên tục.", examples: [{ zh: "根在农村，却对农村日益疏远。", vi: "Gốc gác ở nông thôn, nhưng lại ngày càng xa lánh nông thôn.", py: "Gēn zài nóngcūn, què duì nóngcūn rìyì shūyuǎn." }] },
+                                        { word: "壁垒", pinyin: "bìlěi", type: "danh từ", meaning_vi: "rào cản, thành lũy", meaning_zh: "比喻对立事物的界限和障碍。", usage: "打破壁垒 (phá vỡ rào cản), 市场壁垒 (rào cản thị trường).", nuance: "Thường dùng trong kinh tế, xã hội học.", examples: [{ zh: "仍然存在许多有形无形的壁垒。", vi: "Vẫn còn tồn tại nhiều rào cản vô hình và hữu hình.", py: "Réngrán cúnzài xǔduō yǒuxíng wúxíng de bìlěi." }] },
+                                        { word: "瓶颈", pinyin: "píngjǐng", type: "danh từ", meaning_vi: "nút thắt cổ chai", meaning_zh: "比喻事情进行中难以突破的关键制约因素。", usage: "遇到瓶颈 (gặp nút thắt), 打破瓶颈 (phá vỡ nút thắt).", nuance: "Chỉ điểm tắc nghẽn, khó khăn cốt lõi.", examples: [{ zh: "还有很多瓶颈亟待打破。", vi: "Vẫn còn rất nhiều nút thắt cổ chai cấp bách cần phá vỡ.", py: "Hái yǒu hěnduō píngjǐng jídài dǎpò." }] },
+                                        { word: "偌大", pinyin: "ruòdà", type: "tính từ", meaning_vi: "to lớn như vậy", meaning_zh: "这么大；那么大。", usage: "偌大的城市 (thành phố to lớn thế này).", nuance: "Thường mang theo cảm xúc (cô đơn nhỏ bé giữa cái rộng lớn).", examples: [{ zh: "他们才不会在偌大的城市中迷失自己。", vi: "Họ mới không bị đánh mất chính mình giữa thành phố rộng lớn nhường này.", py: "Tāmen cái bú huì zài ruòdà de chéngshì zhōng míshī zìjǐ." }] },
+                                        { word: "浑身解数", pinyin: "húnshēn-xièshù", type: "thành ngữ", meaning_vi: "hết mọi mánh khóe, toàn bộ tài năng", meaning_zh: "所有的本领，全部的权术手腕。", usage: "使出浑身解数 (tung ra toàn bộ ngón nghề/tài năng).", nuance: "Nghĩa tích cực/trung tính, cố gắng tột bậc.", examples: [{ zh: "纵然使出浑身解数，也难免感到诸多无奈。", vi: "Dù tung ra hết mọi tài nghệ/khả năng, cũng khó tránh khỏi nhiều điều bất đắc dĩ.", py: "Zòngrán shǐchū húnshēn-xièshù, yě nánmiǎn gǎndào zhūduō wúnài." }] },
+                                        { word: "望尘莫及", pinyin: "wàngchén-mòjí", type: "thành ngữ", meaning_vi: "không thể theo kịp, xa tít tắp", meaning_zh: "只望见走在前面的人带起的尘土而追赶不上，形容远远落后。", usage: "Thường miêu tả khoảng cách lớn không thể với tới.", nuance: "Có sự bất lực hoặc tán thán đối phương quá giỏi.", examples: [{ zh: "面对望尘莫及的房价，不少人都在徘徊。", vi: "Đối mặt với giá nhà cao không thể với tới, rất nhiều người đang chần chừ do dự.", py: "Miànduì wàngchén-mòjí de fángjià, bù shǎo rén dōu zài páihuái." }] },
+                                        { word: "落叶归根", pinyin: "luòyè-guīgēn", type: "thành ngữ", meaning_vi: "lá rụng về cội", meaning_zh: "飘落的枯叶，掉在树木根部。比喻事物有一定的归宿。", usage: "Thường chỉ người già muốn về quê hương.", nuance: "Tình cảm, văn học, mang ý niệm truyền thống.", examples: [{ zh: "想赚了钱后回农村“落叶归根”。", vi: "Muốn sau khi kiếm được tiền sẽ về nông thôn 'lá rụng về cội'.", py: "Xiǎng zhuàn le qián hòu huí nóngcūn 'luòyè-guīgēn'." }] },
+                                        { word: "进退两难", pinyin: "jìntuì-liǎngnán", type: "thành ngữ", meaning_vi: "tiến thoái lưỡng nan", meaning_zh: "前进和后退都难。比喻事情无法决定，因而难以行动。", usage: "Chỉ tình huống bế tắc 2 đầu.", nuance: "Sắc thái lo lắng, bất lực.", examples: [{ zh: "他们向往城市，却不被城市接纳；根在农村，却对农村疏远。他们进退两难。", vi: "Họ hướng về thành phố nhưng không được tiếp nhận; gốc ở nông thôn nhưng lại xa lánh nông thôn. Họ tiến thoái lưỡng nan.", py: "Tāmen xiàngwǎng chéngshì, què bù bèi chéngshì jiēnà; gēn zài nóngcūn, què duì nóngcūn shūyuǎn. Tāmen jìntuì-liǎngnán." }] }
+                                    ]
+                                },
+                                {
+                                    id: "u2-l1-s4", type: "grammar", title: "语法点解析 (Ngữ pháp)", icon: "brackets-curly",
+                                    items: [
+                                        { structure: "(以)……居多", explanation: "Lấy... làm chủ yếu, phần lớn là... Dùng để biểu thị thành phần hoặc nhóm nào chiếm đa số trong một tổng thể.", examples: [{ zh: "目前，外出打工的人数约有2.7亿，在这当中，80后、90后的新生代农民工居多。", vi: "Hiện tại, số người ra ngoài làm thuê có khoảng 2.7 tỷ, trong số đó, thế hệ nông dân trẻ 8x, 9x chiếm phần lớn.", py: "Mùqián, wàichū dǎgōng de rénshù yuē yǒu 2.7 yì, zài zhè dāngzhōng, 80 hòu, 90 hòu de xīn shēngdài nóngmíngōng jūduō." }] },
+                                        { structure: "纵然……，也……", explanation: "Cho dù... cũng... Biểu thị sự nhượng bộ, đồng nghĩa với '即使... 也...', nhưng '纵然' thường dùng trong văn viết và mang sắc thái mạnh hơn.", examples: [{ zh: "作为一个外乡人，纵然使出浑身解数，也难免感到诸多无奈。", vi: "Là một người tha hương, cho dù có tung ra toàn bộ tài năng, cũng khó tránh khỏi cảm thấy vô vàn bất lực.", py: "Zuòwéi yí gè wàixiāngrén, zòngrán shǐchū húnshēn-xièshù, yě nánmiǎn gǎndào zhūduō wúnài." }] },
+                                        { structure: "固然……，可(是)/(但)是……", explanation: "Tuy rằng... nhưng... '固然' thừa nhận một sự thật khách quan (nhượng bộ), sau đó đưa ra ý chuyển ngoặt ở vế sau.", examples: [{ zh: "理想固然很丰满，可现实却很骨感。", vi: "Lý tưởng dĩ nhiên rất phong phú đầy đặn, nhưng hiện thực lại rất tàn khốc.", py: "Lǐxiǎng gùrán hěn fēngmǎn, kě xiànshí què hěn gǔgǎn." }] },
+                                        { structure: "被/为……所……", explanation: "Bị... (thể bị động). '为/被 + Danh từ/Đại từ + 所 + Động từ'. Đây là cấu trúc bị động trang trọng dùng trong văn viết.", examples: [{ zh: "对于新生代农民工来说，他们向往城市，却不被城市所接纳。", vi: "Đối với thế hệ nông dân trẻ mà nói, họ hướng về thành phố, nhưng lại không được thành phố tiếp nhận.", py: "Duìyú xīn shēngdài nóngmíngōng lái shuō, tāmen xiàngwǎng chéngshì, què bù bèi chéngshì suǒ jiēnà." }] }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "u2-l2", title: "课文二：信息化社会:“一个都不能少”",
+                            sections: [
+                                {
+                                    id: "u2-l2-s1", type: "pre-reading", title: "课前思考 (Khởi động)", icon: "lightbulb",
+                                    content: [
+                                        "1. 你身边的老年人使用智能手机吗？情况如何？",
+                                        "2. “信息化社会”给老年人的生活带来了哪些不便？",
+                                        "3. 我们年轻人可以给身边的老年人提供怎样的帮助？"
+                                    ]
+                                },
+                                {
+                                    id: "u2-l2-s2", type: "text", title: "课文正文 (Bài khóa)", icon: "book-open-text",
+                                    content: `
+                                        <h2 class="text-2xl font-bold font-zh mb-8 text-ink-900 text-center !indent-0">信息化社会：“一个都不能少”</h2>
+                                        <p>语音聊天、视频通话、点赞收藏、转发分享……在社交软件上，年轻人<ruby class='highlight-word' data-word='信手拈来'>信手拈来<rt>xìnshǒu-niānlái</rt></ruby>的操作，对家里的老年人来说可能会复杂得不行。不久前，浙江杭州一个女孩为外婆<ruby class='highlight-word' data-word='手绘'>手绘<rt>shǒuhuì</rt></ruby>了一份“微信使用说明书”，字迹工整、内容详细、<ruby class='highlight-word' data-word='图文并茂'>图文并茂<rt>túwén-bìngmào</rt></ruby>，此举相当<ruby class='highlight-word' data-word='暖心'>暖心<rt>nuǎnxīn</rt></ruby>，打动了<ruby class='highlight-word' data-word='一众'>一众<rt>yízhòng</rt></ruby>网友，也将老年人如何更好适应数字生活的话题，再次带进公众<ruby class='highlight-word' data-word='视野'>视野<rt>shìyě</rt></ruby>。</p>
+                                        <p>如今，<ruby class='highlight-word' data-word='得益'>得益<rt>déyì</rt></ruby>于数字化、信息化的发展，智能生活加速推进，为人们带来的便利那真是<ruby class='highlight-word' data-word='没得说'>没得说<rt>méi de shuō</rt></ruby>。然而，一些老年人对此却感到<ruby class='highlight-word' data-word='力不从心'>力不从心<rt>lìbùcóngxīn</rt></ruby>。在火车站，电子客票的推广极大地节省了旅客的出行时间，却也让需要出行却不会网上购票的老人不知如何是好；在医院，预约挂号使得就医问诊<ruby class='highlight-word' data-word='秩序井然'>秩序井然<rt>zhìxù-jǐngrán</rt></ruby>，但<ruby class='highlight-word' data-word='一筹莫展'>一筹莫展<rt>yìchóu-mòzhǎn</rt></ruby>的老人不得不站在挂号机前寻求<ruby class='highlight-word' data-word='导医'>导医<rt>dǎoyī</rt></ruby>的帮助；在餐厅，<ruby class='highlight-word' data-word='扫码'>扫码<rt>sǎo//mǎ</rt></ruby>点餐、移动支付方便又卫生，而还在使用老年机的人就会<ruby class='highlight-word' data-word='无所适从'>无所适从<rt>wúsuǒshìcóng</rt></ruby>。对上了年纪的人来说，连看似<ruby class='highlight-word' data-word='微不足道'>微不足道<rt>wēibùzúdào</rt></ruby>的生活细节，也有可能构成一道数字<ruby class='highlight-word' data-word='鸿沟'>鸿沟<rt>hónggōu</rt></ruby>，造成日常生活的不便。更不用说新冠肺炎<ruby class='highlight-word' data-word='疫情'>疫情<rt>yìqíng</rt></ruby><ruby class='highlight-word' data-word='防控'>防控<rt>fángkòng</rt></ruby>期间，由于老年人没有健康码以致无法乘坐公交、甚至无法出入小区的情况<ruby class='highlight-word' data-word='屡屡'>屡屡<rt>lǚlǚ</rt></ruby>发生，<ruby class='highlight-word' data-word='一度'>一度<rt>yídù</rt></ruby>引起社会关注。</p>
+                                        <p class="font-bold">帮助老人顺利融入信息化社会是义务也是责任</p>
+                                        <p>数字时代，不能落下那些<ruby class='highlight-word' data-word='年迈'>年迈<rt>niánmài</rt></ruby>的<ruby class='highlight-word' data-word='身影'>身影<rt>shēnyǐng</rt></ruby>。第七次全国人口普查结果显示，我国60岁及以上人口已达2.64亿人。“十四五”时期，全国60周岁及以上老年人口预计将超过3亿，占总人口比例将超过20%，中国将进入中度老龄化社会。根据统计，截至今年6月，在超过9亿的网民中，60岁及以上人群<ruby class='highlight-word' data-word='占比'>占比<rt>zhànbǐ</rt></ruby>为10.3%。让老年人口更好分享信息化时代的发展红利，需要以更多的耐心帮助他们，从而让他们更加<ruby class='highlight-word' data-word='顺畅'>顺畅<rt>shùnchàng</rt></ruby>地拥抱智能生活。</p>
+                                        <p>如果说传统的教育模式是从父母一代到子女一代的知识传递，那么在信息化社会，<ruby class='highlight-word' data-word='鉴于'>鉴于<rt>jiànyú</rt></ruby>老年人所面对的“数字困境”，这就需要年轻人来帮助父母和祖父母辈，进行“文化<ruby class='highlight-word' data-word='反哺'>反哺<rt>fǎnbǔ</rt></ruby>”。</p>
+                                        <p>在浙江嘉兴图书馆，有一门专门课程，教授如何开关手机、怎么联网、怎样使用相机等“常规操作”。2019年，8名馆员共组织了159场讲座，吸引了60岁到89岁的众多老人参与。</p>
+                                        <p>如今，越来越多的老年人拥抱数字生活，创造别样的精彩。有的爷爷奶奶戴上老花镜，认真学起了手机扫码、手机观看新闻、视频通话，跟孩子们的交流变得顺畅无阻；不少老年人也开始乐呵呵地观看网上有趣的短视频，<ruby class='highlight-word' data-word='浏览'>浏览<rt>liúlǎn</rt></ruby>朋友圈，给亲戚朋友点赞。老年人的“数字需求”得到满足，使他们在物质上和精神上更加丰富，生活上更加幸福、美满。</p>
+                                        <p class="font-bold">有温度的社会需要包容不同的<ruby class='highlight-word' data-word='选项'>选项<rt>xuǎnxiàng</rt></ruby> 这体现了信息化时代的<ruby class='highlight-word' data-word='人文'>人文<rt>rénwén</rt></ruby>关怀</p>
+                                        <p>对一些互联网平台来说，要针对老年人的需求提供替代选择，<ruby class='highlight-word' data-word='构建'>构建<rt>gòujiàn</rt></ruby>更具包容性的智慧老龄社会新形态。有专家建议，除了在技术开发中更加注重老年人的需求和习惯外，在公共政策制定和公共服务方面，也要给老年人提供<ruby class='highlight-word' data-word='多元'>多元<rt>duōyuán</rt></ruby>选择和替代方案。</p>
+                                        <p>现实中，不少地方多措<ruby class='highlight-word' data-word='并举'>并举<rt>bìngjǔ</rt></ruby>，帮助老年人融入移动互联网世界。这些年来，银行在普遍设立了ATM机、机器人柜员后，还始终保留着适合老年人的人工柜员服务；在上海，有医院调大门诊<ruby class='highlight-word' data-word='标识'>标识<rt>biāoshí</rt></ruby>、诊间字体，改善在线预约系统布局，<ruby class='highlight-word' data-word='致力'>致力<rt>zhìlì</rt></ruby>于<ruby class='highlight-word' data-word='优化'>优化<rt>yōuhuà</rt></ruby>老年就医环境，打造“老年友好<ruby class='highlight-word' data-word='界面'>界面<rt>jièmiàn</rt></ruby>”；在浙江杭州，市民卡和健康码深度融合，老年人刷一下卡就能看病就医、公交出行。</p>
+                                        <p>由此可见，给老年人在<ruby class='highlight-word' data-word='风驰电掣'>风驰电掣<rt>fēngchí-diànchè</rt></ruby>的“快时代”留个“慢选项”，能填补代际间的数字<ruby class='highlight-word' data-word='沟壑'>沟壑<rt>gōuhè</rt></ruby>，也让老年人享受到数字时代的<ruby class='highlight-word' data-word='馈赠'>馈赠<rt>kuìzèng</rt></ruby>。因为今天的他们，就是明天的我们。</p>
+                                    `
+                                },
+                                {
+                                    id: "u2-l2-s3", type: "vocabulary", title: "核心词汇与成语 (Từ vựng & Thành ngữ)", icon: "translate",
+                                    items: [
+                                        { word: "手绘", pinyin: "shǒuhuì", type: "động từ", meaning_vi: "vẽ tay", meaning_zh: "手工绘制图案。", usage: "手绘书签 (bookmark vẽ tay), 手绘地图 (bản đồ vẽ tay).", nuance: "Nhấn mạnh sự thủ công, tâm huyết.", examples: [{ zh: "浙江杭州一个女孩为外婆手绘了一份“微信使用说明书”。", vi: "Một cô gái ở Hàng Châu Chiết Giang đã vẽ tay cho bà ngoại một bản 'Hướng dẫn sử dụng WeChat'.", py: "Zhèjiāng Hángzhōu yí gè nǚhái wèi wàipó shǒuhuì le yí fèn “Wēixìn shǐyòng shuōmíngshū”." }] },
+                                        { word: "一众", pinyin: "yízhòng", type: "lượng từ", meaning_vi: "một nhóm, một đám đông", meaning_zh: "一群，数量众多。", usage: "一众网友 (một đám dân mạng).", nuance: "Từ vựng mạng hoặc báo chí, chỉ số lượng nhiều người.", examples: [{ zh: "此举相当暖心，打动了一众网友。", vi: "Hành động này khá ấm lòng, đã làm cảm động đông đảo cư dân mạng.", py: "Cǐjǔ xiāngdāng nuǎnxīn, dǎdòng le yízhòng wǎngyǒu." }] },
+                                        { word: "得益", pinyin: "déyì", type: "động từ", meaning_vi: "được lợi, nhờ vào", meaning_zh: "受益；得到好处。", usage: "Thường dùng trong cấu trúc: 得益于... (Nhờ có...).", nuance: "Trang trọng, báo chí.", examples: [{ zh: "如今，得益于数字化、信息化的发展，智能生活加速推进。", vi: "Ngày nay, nhờ vào sự phát triển của kỹ thuật số và tin học hóa, cuộc sống thông minh được thúc đẩy tăng tốc.", py: "Rújīn, déyì yú shùzìhuà, xìnxīhuà de fāzhǎn, zhìnéng shēnghuó jiāsù tuījìn." }] },
+                                        { word: "没得说", pinyin: "méi de shuō", type: "tính từ", meaning_vi: "miễn chê, khỏi bàn", meaning_zh: "无可挑剔；很棒。", usage: "Khẩu ngữ, khen ngợi.", nuance: "Tự nhiên, đời thường.", examples: [{ zh: "为人们带来的便利那真是没得说。", vi: "Sự tiện lợi mang lại cho con người thật sự là miễn chê.", py: "Wèi rénmen dàilái de biànlì nà zhēnshi méi de shuō." }] },
+                                        { word: "鸿沟", pinyin: "hónggōu", type: "danh từ", meaning_vi: "ranh giới, khoảng cách lớn", meaning_zh: "比喻事物间明显的、难以逾越的界线。", usage: "数字鸿沟 (Khoảng cách kỹ thuật số), 代沟 (Khoảng cách thế hệ).", nuance: "Nghĩa bóng, chỉ sự chia cắt khó san lấp.", examples: [{ zh: "连看似微不足道的生活细节，也有可能构成一道数字鸿沟。", vi: "Ngay cả những chi tiết cuộc sống tưởng chừng nhỏ bé cũng có thể tạo thành một ranh giới kỹ thuật số.", py: "Lián kànsì wēibùzúdào de shēnghuó xìjié, yě yǒu kěnéng gòuchéng yídào shùzì hónggōu." }] },
+                                        { word: "屡屡", pinyin: "lǚlǚ", type: "phó từ", meaning_vi: "nhiều lần, liên tục", meaning_zh: "一次又一次。", usage: "屡屡发生 (xảy ra liên tục), 屡屡出错 (sai sót nhiều lần).", nuance: "Trang trọng, thường mang sắc thái tiêu cực hoặc nhấn mạnh tần suất.", examples: [{ zh: "由于老年人没有健康码以致无法乘坐公交的情况屡屡发生。", vi: "Do người già không có mã sức khỏe dẫn đến việc không thể đi xe buýt đã xảy ra liên tục.", py: "Yóuyú lǎoniánrén méiyǒu jiànkāngmǎ yǐzhì wúfǎ chéngzuò gōngjiāo de qíngkuàng lǚlǚ fāshēng." }] },
+                                        { word: "反哺", pinyin: "fǎnbǔ", type: "động từ", meaning_vi: "báo hiếu, mớm mồi lại", meaning_zh: "传说中有种鸟长大后，会寻找食物喂给飞不动的母鸟吃。比喻子女长大奉养父母。", usage: "文化反哺 (phản bổ văn hóa - thế hệ trẻ dạy lại thế hệ già).", nuance: "Ẩn dụ sinh động, truyền thống.", examples: [{ zh: "这就需要年轻人来帮助父母和祖父母辈，进行“文化反哺”。", vi: "Điều này cần người trẻ giúp đỡ cha mẹ và ông bà, tiến hành 'báo hiếu văn hóa' (dạy lại công nghệ).", py: "Zhè jiù xūyào niánqīngrén lái bāngzhù fùmǔ hé zǔfùmǔ bèi, jìnxíng “wénhuà fǎnbǔ”." }] },
+                                        { word: "并举", pinyin: "bìngjǔ", type: "động từ", meaning_vi: "tiến hành đồng thời", meaning_zh: "同时实施。", usage: "多措并举 (áp dụng nhiều biện pháp cùng lúc).", nuance: "Trang trọng, văn phong hành chính.", examples: [{ zh: "现实中，不少地方多措并举，帮助老年人融入移动互联网世界。", vi: "Trong thực tế, nhiều nơi đã thực hiện đồng bộ nhiều biện pháp, giúp người già hòa nhập thế giới internet di động.", py: "Xiànshí zhōng, bù shǎo dìfāng duōcuò-bìngjǔ, bāngzhù lǎoniánrén róngrù yídòng hùliánwǎng shìjiè." }] },
+                                        { word: "致力于", pinyin: "zhìlì yú", type: "động từ", meaning_vi: "dốc sức cho, cống hiến cho", meaning_zh: "把力量用在某个方面。", usage: "致力于环保 (dốc sức cho bảo vệ môi trường).", nuance: "Tích cực, thể hiện sự nỗ lực tập trung.", examples: [{ zh: "致力于优化老年就医环境。", vi: "Dốc sức tối ưu hóa môi trường khám chữa bệnh cho người già.", py: "Zhìlì yú yōuhuà lǎonián jiùyī huánjìng." }] },
+                                        { word: "信手拈来", pinyin: "xìnshǒu-niānlái", type: "thành ngữ", meaning_vi: "thuận tay lấy được, dễ như trở bàn tay", meaning_zh: "随手拿来。多指写文章时能自由纯熟地选用词语，用不着怎么思考。", usage: "Làm định ngữ hoặc trạng ngữ.", nuance: "Khen ngợi sự thành thạo, quen thuộc.", examples: [{ zh: "在社交软件上，年轻人信手拈来的操作，对家里的老年人来说可能会复杂得不行。", vi: "Trên phần mềm mxh, những thao tác dễ như trở bàn tay với người trẻ lại có thể cực kỳ phức tạp với người già.", py: "Zài shèjiāo ruǎnjiàn shàng, niánqīngrén xìnshǒu-niānlái de cāozuò, duì jiālǐ de lǎoniánrén lái shuō kěnéng huì fùzá de bùxíng." }] },
+                                        { word: "图文并茂", pinyin: "túwén-bìngmào", type: "thành ngữ", meaning_vi: "hình ảnh và văn bản đều phong phú", meaning_zh: "在一篇文章里，图片和文字都很丰富多彩，相得益彰。", usage: "Miêu tả sách báo, tài liệu.", nuance: "Khen ngợi chất lượng nội dung.", examples: [{ zh: "这份“微信使用说明书”，字迹工整、内容详细、图文并茂。", vi: "Bản 'hướng dẫn dùng wechat' này chữ viết ngay ngắn, nội dung chi tiết, hình ảnh và chữ viết rất sinh động.", py: "Zhè fèn 'wēixìn shǐyòng shuōmíngshū', zìjì gōngzhěng, nèiróng xiángxì, túwén-bìngmào." }] },
+                                        { word: "力不从心", pinyin: "lìbùcóngxīn", type: "thành ngữ", meaning_vi: "lực bất tòng tâm", meaning_zh: "心里想做，但力量或能力办不到。", usage: "Chỉ sự bất lực vì thiếu khả năng/sức khỏe.", nuance: "Cảm giác bất đắc dĩ.", examples: [{ zh: "一些老年人对此却感到力不从心。", vi: "Một số người già lại cảm thấy lực bất tòng tâm đối với điều này.", py: "Yìxiē lǎoniánrén duì cǐ què gǎndào lìbùcóngxīn." }] },
+                                        { word: "秩序井然", pinyin: "zhìxù-jǐngrán", type: "thành ngữ", meaning_vi: "trật tự rõ ràng", meaning_zh: "管理规范，有条理、不混乱。", usage: "Làm vị ngữ hoặc trạng ngữ.", nuance: "Tích cực, đánh giá cao sự quản lý.", examples: [{ zh: "预约挂号使得就医问诊秩序井然。", vi: "Đăng ký khám trước giúp cho việc khám chữa bệnh diễn ra cực kỳ trật tự.", py: "Yùyuē guàhào shǐde jiùyī wènzhěn zhìxù-jǐngrán." }] },
+                                        { word: "一筹莫展", pinyin: "yìchóu-mòzhǎn", type: "thành ngữ", meaning_vi: "không có cách nào, bế tắc", meaning_zh: "形容遇事拿不出一点办法，没有任何进展。", usage: "Miêu tả tình cảnh không biết xoay sở ra sao.", nuance: "Hoàn toàn tuyệt vọng, không có lối thoát.", examples: [{ zh: "一筹莫展的老人不得不站在挂号机前寻求导医的帮助。", vi: "Những người già bế tắc không còn cách nào đành phải đứng trước máy đăng ký tìm kiếm sự giúp đỡ của điều phối viên y tế.", py: "Yìchóu-mòzhǎn de lǎorén bùdébù zhàn zài guàhàojī qián xúnqiú dǎoyī de bāngzhù." }] },
+                                        { word: "无所适从", pinyin: "wúsuǒshìcóng", type: "thành ngữ", meaning_vi: "không biết làm thế nào cho phải", meaning_zh: "指不知听从哪一个好或不知怎么办才好。", usage: "Chỉ sự hoang mang trước sự việc mới/nhiều lựa chọn.", nuance: "Cảm giác mất phương hướng.", examples: [{ zh: "还在使用老年机的人就会无所适从。", vi: "Những người vẫn đang dùng điện thoại người già sẽ cảm thấy không biết phải làm sao.", py: "Hái zài shǐyòng lǎoniánjī de rén jiù huì wúsuǒshìcóng." }] },
+                                        { word: "风驰电掣", pinyin: "fēngchí-diànchè", type: "thành ngữ", meaning_vi: "nhanh như chớp, nhanh như gió", meaning_zh: "形容非常迅速，像风吹闪电一样。", usage: "Miêu tả tốc độ (xe cộ, thời đại).", nuance: "Cực kì nhanh, mãnh liệt.", examples: [{ zh: "给老年人在风驰电掣的“快时代”留个“慢选项”。", vi: "Hãy chừa lại một 'lựa chọn chậm' cho người già trong cái 'thời đại nhanh' phát triển tốc độ như chớp mắt này.", py: "Gěi lǎoniánrén zài fēngchí-diànchè de 'kuài shídài' liú gè 'màn xuǎnxiàng'." }] }
+                                    ]
+                                },
+                                {
+                                    id: "u2-l2-s4", type: "grammar", title: "语法点解析 (Ngữ pháp)", icon: "brackets-curly",
+                                    items: [
+                                        { structure: "……得不行", explanation: "Biểu thị mức độ rất cao (cực kỳ, kinh khủng). Thường đứng sau tính từ hoặc động từ tâm lý.", examples: [{ zh: "在社交软件上，年轻人信手拈来的操作，对家里的老年人来说可能会复杂得不行。", vi: "Trên mạng xã hội, thao tác dễ như trở bàn tay với người trẻ lại có thể phức tạp khủng khiếp đối với người già ở nhà.", py: "Zài shèjiāo ruǎnjiàn shàng, niánqīngrén xìnshǒu-niānlái de cāozuò, duì jiālǐ de lǎoniánrén lái shuō kěnéng huì fùzá de bùxíng." }] },
+                                        { structure: "得益于……", explanation: "Nhờ vào, được lợi từ (làm động từ). Thường dùng trong văn bản báo chí, giải thích nguyên nhân tích cực.", examples: [{ zh: "如今，得益于数字化、信息化的发展，智能生活加速推进。", vi: "Ngày nay, nhờ vào sự phát triển của số hóa và tin học hóa, cuộc sống thông minh đang tăng tốc.", py: "Rújīn, déyì yú shùzìhuà, xìnxīhuà de fāzhǎn, zhìnéng shēnghuó jiāsù tuījìn." }] },
+                                        { structure: "连……也/都……，更不用说……", explanation: "Đến cả/ngay cả... cũng..., chứ đừng nói đến... (Nhấn mạnh một điều nhỏ nhặt còn như vậy thì điều lớn hơn là đương nhiên).", examples: [{ zh: "连看似微不足道的生活细节，也有可能构成一道数字鸿沟，更不用说疫情防控期间了。", vi: "Đến cả những chi tiết cuộc sống nhỏ nhặt cũng có thể tạo thành khoảng cách số, chứ đừng nói đến giai đoạn chống dịch.", py: "Lián kànsì wēibùzúdào de shēnghuó xìjié, yě yǒu kěnéng gòuchéng yídào shùzì hónggōu, gèng bú yòng shuō yìqíng fángkòng qījiān le." }] },
+                                        { structure: "……，以致……", explanation: "Đến nỗi, dẫn đến... Biểu thị nguyên nhân ở vế trước dẫn đến kết quả (thường là tiêu cực) ở vế sau.", examples: [{ zh: "由于老年人没有健康码以致无法乘坐公交的情况屡屡发生。", vi: "Do người già không có mã sức khỏe dẫn đến tình trạng không thể đi xe buýt liên tục xảy ra.", py: "Yóuyú lǎoniánrén méiyǒu jiànkāngmǎ yǐzhì wúfǎ chéngzuò gōngjiāo de qíngkuàng lǚlǚ fāshēng." }] }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "u2-l3", title: "课文三：群体性孤独:网络社交正在扼杀深度关系",
+                            sections: [
+                                {
+                                    id: "u2-l3-s1", type: "pre-reading", title: "课前思考 (Khởi động)", icon: "lightbulb",
+                                    content: [
+                                        "1. 你更喜欢网络社交还是面对面交流？为什么？",
+                                        "2. 你每天在社交媒体上花多少时间？",
+                                        "3. 如果没有线上社交，你是否感到孤独？"
+                                    ]
+                                },
+                                {
+                                    id: "u2-l3-s2", type: "text", title: "课文正文 (Bài khóa)", icon: "book-open-text",
+                                    content: `
+                                        <h2 class="text-2xl font-bold font-zh mb-8 text-ink-900 text-center !indent-0">群体性孤独：网络社交正在扼杀深度关系</h2>
+                                        <p><ruby class='highlight-word' data-word='前阵子'>前阵子<rt>qiánzhènzi</rt></ruby>，微信悄悄<ruby class='highlight-word' data-word='上线'>上线<rt>shàngxiàn</rt></ruby>了一项新功能：朋友圈可设置为仅一个月可见。这个没写进版本介绍的新功能，一经推出就上了<ruby class='highlight-word' data-word='热搜'>热搜<rt>rèsōu</rt></ruby>——“三天太短，半年太长，一个月刚刚好。”“不用设，一天我也不想看。”</p>
+                                        <p>在越来越多人逃离朋友圈的<ruby class='highlight-word' data-word='当下'>当下<rt>dāngxià</rt></ruby>，这项功能给了我们一个明确的提示：如何理解微信，如何<ruby class='highlight-word' data-word='解读'>解读<rt>jiědú</rt></ruby><ruby class='highlight-word' data-word='虚拟'>虚拟<rt>xūnǐ</rt></ruby>社交。</p>
+                                        <p class="font-bold">朋友圈里的“群体性孤独”</p>
+                                        <p>前段时间，腾讯发布的2019年第1季度<ruby class='highlight-word' data-word='业绩'>业绩<rt>yèjì</rt></ruby>报告显示：微信月活跃用户已突破11亿，与此形成对比的是另一组数据，2019年初，“微信之父”张小龙说，每天有7.5亿人使用微信朋友圈，不过，其中有超过一亿人设置了“朋友圈三天可见”。当代人的社交困境由此可见一斑。</p>
+                                        <p>朋友圈成为社交必需品的同时，又让人感到<ruby class='highlight-word' data-word='不堪'>不堪<rt>bùkān</rt></ruby><ruby class='highlight-word' data-word='重负'>重负<rt>zhòngfù</rt></ruby>。至于朋友圈三天可见、一个月可见、半年可见，乃至<ruby class='highlight-word' data-word='屏蔽'>屏蔽<rt>píngbì</rt></ruby>朋友圈等功能，说白了，都是为了满足人们的社交心理：想保持一种不冷不热的礼貌。表面配合演出，内心毫无<ruby class='highlight-word' data-word='波澜'>波澜<rt>bōlán</rt></ruby>。</p>
+                                        <p>麻省理工学院社会学教授雪莉·特克尔就曾发出这样的疑问：为什么科技<ruby class='highlight-word' data-word='愈加'>愈加<rt>yùjiā</rt></ruby>便利，彼此交往却愈加疏远？在对人与信息技术的关系进行了长达15年的系统研究后，她写出《群体性孤独》一书，<ruby class='highlight-word' data-word='挖掘'>挖掘<rt>wājué</rt></ruby>了互联网时代群体孤独的<ruby class='highlight-word' data-word='根源'>根源<rt>gēnyuán</rt></ruby>。特克尔教授认为，互联网在改变我们的思维、生活的同时，也<ruby class='highlight-word' data-word='重构'>重构<rt>chónggòu</rt></ruby>了以往的人际关系。</p>
+                                        <p>在网上，我们可以找到很多有共同兴趣的陌生人，建立线上的虚拟小圈子，甚至可以把自己<ruby class='highlight-word' data-word='伪装'>伪装<rt>wěizhuāng</rt></ruby>成想成为的任何人。但特克尔教授认为，这种快餐式的虚拟关系，说到底，是把每个人简化成实用的<ruby class='highlight-word' data-word='客体'>客体<rt>kètǐ</rt></ruby>，美好和有趣的一面被放大，而真实的缺点却被<ruby class='highlight-word' data-word='隐匿'>隐匿<rt>yǐnnì</rt></ruby>了。</p>
+                                        <p>在《群体性孤独》里，特克尔教授还总结了虚拟社交制造出的三大<ruby class='highlight-word' data-word='错觉'>错觉<rt>cuòjué</rt></ruby>：</p>
+                                        <p>一是觉得我们可以把精力分配到任何自己想关注的领域；</p>
+                                        <p>二是幻想总有人<ruby class='highlight-word' data-word='倾听'>倾听<rt>qīngtīng</rt></ruby>我们；</p>
+                                        <p>三是以为我们永远不孤独。</p>
+                                        <p>因为讨厌被真实关系<ruby class='highlight-word' data-word='束缚'>束缚<rt>shùfù</rt></ruby>，很多人选择在社交平台上表达自我、分享隐私，来<ruby class='highlight-word' data-word='排解'>排解<rt>páijiě</rt></ruby>孤独，希望获得陌生人的关注和认同，但起到的效果可能<ruby class='highlight-word' data-word='恰恰相反'>恰恰相反<rt>qiàqià xiāngfǎn</rt></ruby>。比起收获的善意，他人<ruby class='highlight-word' data-word='直白'>直白<rt>zhíbái</rt></ruby>的恶意，更让人难以接受。哪怕是在朋友圈这种半生不熟的社交环境里，<ruby class='highlight-word' data-word='一言不合'>一言不合<rt>yìyán bùhé</rt></ruby>就<ruby class='highlight-word' data-word='拉黑'>拉黑<rt>lāhēi</rt></ruby>的情况也不在少数。上网原本是为躲避孤独，寻求温暖，反而无端受到伤害，可见这种“我分享故我在”的做法，不仅会让虚拟社交变成“自我表演”，还会让我们以新的方式暴露脆弱。</p>
+                                        <p class="font-bold">虚拟社交正在<ruby class='highlight-word' data-word='扼杀'>扼杀<rt>èshā</rt></ruby>深度关系</p>
+                                        <p>如今我们已经进入了网络社交时代，“永远在线，时刻沟通”，微信<ruby class='highlight-word' data-word='俨然'>俨然<rt>yǎnrán</rt></ruby>成了多数人的生活日常。</p>
+                                        <p>特克尔教授却指出，在互联网快节奏的流量中，大量持续的沟通，<ruby class='highlight-word' data-word='白白'>白白<rt>báibái</rt></ruby><ruby class='highlight-word' data-word='剥夺'>剥夺<rt>bōduó</rt></ruby>了我们原本用于独立思考的时间，也大大降低了我们对回复质量的期待。比起质量，人们更在乎回复的速度。<ruby class='highlight-word' data-word='秒回'>秒回<rt>miǎohuí</rt></ruby>成了微信社交的第一<ruby class='highlight-word' data-word='美德'>美德<rt>měidé</rt></ruby>，而其中的<ruby class='highlight-word' data-word='敷衍'>敷衍<rt>fūyǎn</rt></ruby>却被有意无意地忽略了，虚拟社交扼杀深度关系的建立已成为<ruby class='highlight-word' data-word='心照不宣'>心照不宣<rt>xīnzhào-bùxuān</rt></ruby>的事实。如果你还把一个人的朋友圈与他全部的真实生活划等号，那只能说明身处互联网时代的你还不够成熟。</p>
+                                        <p>明确朋友圈的真相，有助于我们合理分配社交能量，把时间和精力留给更重要的现实关系，尤其是留给自己。对于被虚拟社交关系消耗了大量时间精力的网民们，在享受网络社交带来的便利性的同时，更要时刻保持<ruby class='highlight-word' data-word='警惕'>警惕<rt>jǐngtì</rt></ruby>，守护内心的那一份纯粹，那一份真诚。</p>
+                                    `
+                                },
+                                {
+                                    id: "u2-l3-s3", type: "vocabulary", title: "核心词汇与成语 (Từ vựng & Thành ngữ)", icon: "translate",
+                                    items: [
+                                        { word: "扼杀", pinyin: "èshā", type: "động từ", meaning_vi: "bóp chết, bóp nghẹt", meaning_zh: "比喻压制、摧残使不能存在或发展。", usage: "扼杀深度关系 (bóp chết mối quan hệ sâu sắc), 扼杀想象力 (bóp nghẹt trí tưởng tượng).", nuance: "Nghĩa bóng, biểu thị hành động tiêu cực dập tắt đi điều tốt đẹp.", examples: [{ zh: "虚拟社交正在扼杀深度关系。", vi: "Mạng xã hội ảo đang bóp chết các mối quan hệ sâu sắc.", py: "Xūnǐ shèjiāo zhèngzài èshā shēndù guānxì." }] },
+                                        { word: "上线", pinyin: "shàngxiàn", type: "động từ", meaning_vi: "lên sóng, ra mắt", meaning_zh: "互联网产品开始运营。", usage: "上线新产品 (ra mắt sản phẩm mới).", nuance: "Thuật ngữ internet, công nghệ.", examples: [{ zh: "微信悄悄上线了一项新功能。", vi: "WeChat lặng lẽ ra mắt một tính năng mới.", py: "Wēixìn qiāoqiāo shàngxiàn le yí xiàng xīn gōngnéng." }] },
+                                        { word: "热搜", pinyin: "rèsōu", type: "danh từ", meaning_vi: "tìm kiếm hot (hot search)", meaning_zh: "一段时间内的各界大事与流行话题。一般指新浪微博的热点话题。", usage: "上热搜 (lọt top tìm kiếm).", nuance: "Từ lóng mạng xã hội.", examples: [{ zh: "这个新功能一经推出就上了热搜。", vi: "Tính năng mới này vừa tung ra đã lọt top tìm kiếm.", py: "Zhège xīn gōngnéng yì jīng tuīchū jiù shàng le rèsōu." }] },
+                                        { word: "屏蔽", pinyin: "píngbì", type: "động từ", meaning_vi: "chặn, che giấu", meaning_zh: "指隐藏自己的朋友圈，不让别人看到。", usage: "屏蔽朋友圈 (chặn bảng tin), 屏蔽信号 (chặn tín hiệu).", nuance: "Hành động cố ý ngăn chặn tiếp cận.", examples: [{ zh: "至于朋友圈三天可见、乃至屏蔽朋友圈等功能...", vi: "Đến như các tính năng bảng tin chỉ hiển thị 3 ngày, thậm chí chặn bảng tin...", py: "Zhìyú péngyǒu quān sān tiān kějiàn, nǎizhì píngbì péngyǒu quān děng gōngnéng..." }] },
+                                        { word: "隐匿", pinyin: "yǐnnì", type: "động từ", meaning_vi: "che giấu, ẩn nấp", meaning_zh: "隐瞒；藏匿。", usage: "隐匿实情 (che giấu sự thật), 真实的缺点被隐匿了 (khuyết điểm thật bị che giấu).", nuance: "Trang trọng, cố tình giấu giếm.", examples: [{ zh: "美好和有趣的一面被放大，而真实的缺点却被隐匿了。", vi: "Mặt tốt đẹp và thú vị bị phóng to, còn khuyết điểm thực sự thì lại bị che giấu.", py: "Měihǎo hé yǒuqù de yí miàn bèi fàngdà, ér zhēnshí de quēdiǎn què bèi yǐnnì le." }] },
+                                        { word: "排解", pinyin: "páijiě", type: "động từ", meaning_vi: "giải tỏa", meaning_zh: "消除心中不快的情绪。", usage: "排解孤独 (giải tỏa cô đơn), 排解压力 (giải tỏa áp lực).", nuance: "Làm dịu đi tâm trạng tiêu cực.", examples: [{ zh: "很多人选择在社交平台上表达自我、分享隐私，来排解孤独。", vi: "Nhiều người chọn thể hiện bản thân, chia sẻ đời tư trên nền tảng MXH để giải tỏa nỗi cô đơn.", py: "Hěnduō rén xuǎnzé zài shèjiāo píngtái shàng biǎodá zìwǒ, fēnxiǎng yǐnsī, lái páijiě gūdú." }] },
+                                        { word: "拉黑", pinyin: "lāhēi", type: "động từ", meaning_vi: "chặn (block), cho vào danh sách đen", meaning_zh: "拉到黑名单、屏蔽某人言论。", usage: "Khẩu ngữ MXH rất phổ biến.", nuance: "Hành động tuyệt giao trên mạng.", examples: [{ zh: "哪怕是在朋友圈这种半生不熟的社交环境里，一言不合就拉黑的情况也不在少数。", vi: "Ngay cả trong môi trường xã giao nửa lạ nửa quen như bảng tin, trường hợp cứ phật ý là chặn nhau cũng không ít.", py: "Nǎpà shì zài péngyǒuyuān zhèzhǒng bànshēng-bùshú de shèjiāo huánjìng lǐ, yìyán-bùhé jiù lāhēi de qíngkuàng yě búzài shǎoshù." }] },
+                                        { word: "俨然", pinyin: "yǎnrán", type: "phó từ", meaning_vi: "hệt như, ra vẻ", meaning_zh: "特别像。", usage: "俨然成了... (nghiễm nhiên trở thành/hệt như đã thành...).", nuance: "Trang trọng, so sánh một trạng thái.", examples: [{ zh: "微信俨然成了多数人的生活日常。", vi: "WeChat nghiễm nhiên hệt như đã trở thành thói quen sống hàng ngày của đa số mọi người.", py: "Wēixìn yǎnrán chéng le duōshù rén de shēnghuó rìcháng." }] },
+                                        { word: "剥夺", pinyin: "bōduó", type: "động từ", meaning_vi: "tước đoạt", meaning_zh: "用强制的方法夺去。", usage: "剥夺时间 (tước đoạt thời gian), 剥夺权利 (tước đoạt quyền lợi).", nuance: "Hành động mạnh, lấy đi thứ thuộc về người khác.", examples: [{ zh: "大量持续的沟通，白白剥夺了我们原本用于独立思考的时间。", vi: "Sự giao tiếp liên tục với số lượng lớn đã tước đoạt uổng phí thời gian vốn dĩ dùng để suy nghĩ độc lập của chúng ta.", py: "Dàliàng chíxù de gōutōng, báibái bōduó le wǒmen yuánběn yòng yú dúlì sīkǎo de shíjiān." }] },
+                                        { word: "敷衍", pinyin: "fūyǎn", type: "động từ", meaning_vi: "làm qua loa, làm cho có", meaning_zh: "做事不负责任或待人不恳切，只做表面上的应付。", usage: "敷衍了事 (làm qua quýt cho xong).", nuance: "Nghĩa tiêu cực, thiếu chân thành.", examples: [{ zh: "秒回成了微信社交的第一美德，而其中的敷衍却被有意无意地忽略了。", vi: "Trả lời trong giây lát trở thành đức tính hàng đầu của MXH WeChat, nhưng sự qua loa trong đó lại bị vô tình hay cố ý bỏ qua.", py: "Miǎohuí chéng le Wēixìn shèjiāo de dì-yī měidé, ér qízhōng de fūyǎn què bèi yǒuyì-wúyì de hūlüè le." }] },
+                                        { word: "恰恰相反", pinyin: "qiàqià xiāngfǎn", type: "thành ngữ", meaning_vi: "hoàn toàn ngược lại", meaning_zh: "刚好相反。", usage: "Thường dùng làm câu độc lập hoặc nối 2 vế.", nuance: "Nhấn mạnh sự trái ngược tuyệt đối.", examples: [{ zh: "很多人选择在网上排解孤独，但起到的效果可能恰恰相反。", vi: "Nhiều người chọn lên mạng giải tỏa cô đơn, nhưng hiệu quả đạt được có thể hoàn toàn ngược lại.", py: "Hěnduō rén xuǎnzé zài wǎngshàng páijiě gūdú, dàn qǐ dào de xiàoguǒ kěnéng qiàqià xiāngfǎn." }] },
+                                        { word: "一言不合", pinyin: "yìyán bùhé", type: "thành ngữ", meaning_vi: "chỉ lỡ một lời/không hợp ý nhau", meaning_zh: "一句话说得不投机。", usage: "一言不合就... (cứ phật ý một câu là...).", nuance: "Khẩu ngữ, miêu tả phản ứng bốc đồng, nhanh chóng.", examples: [{ zh: "他们两人只因一言不合就吵得面红耳赤。", vi: "Hai người họ chỉ vì lỡ một lời không hợp mà cãi nhau đỏ mặt tía tai.", py: "Tāmen liǎng rén zhǐ yīn yìyán bùhé jiù chǎo de miànhóng-ěrchì." }] },
+                                        { word: "有意无意", pinyin: "yǒuyì-wúyì", type: "thành ngữ", meaning_vi: "cố ý hay vô tình", meaning_zh: "又像是有意的，又像是无意的；看似无意的，实际上是有意的。", usage: "Làm trạng ngữ.", nuance: "Diễn tả thái độ không rõ ràng.", examples: [{ zh: "其中的敷衍却被有意无意忽略了。", vi: "Sự qua loa trong đó lại bị cố ý hay vô tình bỏ qua.", py: "Qízhōng de fūyǎn què bèi yǒuyì-wúyì hūlüè le." }] },
+                                        { word: "心照不宣", pinyin: "xīnzhào-bùxuān", type: "thành ngữ", meaning_vi: "hiểu ngầm với nhau", meaning_zh: "彼此心里都明白，不用明说。", usage: "心照不宣的事实 (sự thật hiểu ngầm).", nuance: "Trạng thái ăn ý, giữ bí mật hoặc sự thật không cần nói ra.", examples: [{ zh: "虚拟社交扼杀深度关系的建立已成为心照不宣的事实。", vi: "Việc MXH ảo bóp nghẹt sự thiết lập các mqh sâu sắc đã trở thành một sự thật hiểu ngầm với nhau.", py: "Xūnǐ shèjiāo èshā shēndù guānxì de jiànlì yǐ chéngwéi xīnzhào-bùxuān de shìshí." }] }
+                                    ]
+                                },
+                                {
+                                    id: "u2-l3-s4", type: "grammar", title: "语法点解析 (Ngữ pháp)", icon: "brackets-curly",
+                                    items: [
+                                        { structure: "与……形成对比的是……", explanation: "Trái ngược với... là... Dùng để nêu ra một sự vật/số liệu mang tính đối lập.", examples: [{ zh: "微信月活跃用户已突破11亿，与此形成对比的是另一组数据……", vi: "Người dùng WeChat hàng tháng đã vượt 1.1 tỷ, trái ngược với điều này là một bộ dữ liệu khác...", py: "Wēixìn yuè huóyuè yònghù yǐ tūpò 11 yì, yǔ cǐ xíngchéng duìbǐ de shì lìng yì zǔ shùjù..." }] },
+                                        { structure: "说白了", explanation: "Nói trắng ra, nói thẳng ra. Dùng lời lẽ dễ hiểu để giải thích rõ hơn, bản chất hơn về vấn đề vừa nhắc tới.", examples: [{ zh: "屏蔽朋友圈等功能，说白了，都是为了满足人们的社交心理。", vi: "Tính năng chặn bảng tin, nói trắng ra, đều là để thỏa mãn tâm lý giao tiếp của con người.", py: "Píngbì péngyǒuyuān děng gōngnéng, shuōbáile, dōu shì wèile mǎnzú rénmen de shèjiāo xīnlǐ." }] },
+                                        { structure: "说到底", explanation: "Suy cho cùng, rốt cuộc. Đưa ra kết luận sâu xa về bản chất của sự việc.", examples: [{ zh: "这种快餐式的虚拟关系，说到底，是把每个人简化成实用的客体。", vi: "Mối quan hệ ảo mang tính mì ăn liền này, suy cho cùng, là biến mỗi người thành một khách thể mang tính thực dụng.", py: "Zhèzhǒng kuàicān shì de xūnǐ guānxì, shuōdàodǐ, shì bǎ měi gè rén jiǎnhuà chéng shíyòng de kètǐ." }] },
+                                        { structure: "比起……，更……", explanation: "So với... thì càng... Dùng để so sánh sự hơn kém.", examples: [{ zh: "比起收获的善意，他人直白的恶意，更让人难以接受。", vi: "So với lòng tốt nhận được, sự ác ý bộc trực của người khác càng khiến người ta khó chấp nhận.", py: "Bǐqǐ shōuhuò de shànyì, tārén zhíbái de èyì, gèng ràng rén nányǐ jiēshòu." }] },
+                                        { structure: "在……的同时，更要……", explanation: "Trong khi... càng phải... Nêu lên 2 việc diễn ra song song nhưng nhấn mạnh vế sau quan trọng hơn.", examples: [{ zh: "在享受网络社交带来便利的同时，更要时刻保持警惕。", vi: "Trong khi tận hưởng sự tiện lợi do MXH mang lại, càng phải luôn giữ sự cảnh giác.", py: "Zài xiǎngshòu wǎngluò shèjiāo dàilái biànlì de tóngshí, gèng yào shíkè bǎochí jǐngtì." }] }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        const { useState, useEffect, useMemo, useRef, useCallback } = React;
+
+        // --- CUSTOM HOOK: LocalStorage ---
+        function useLocalStorage(key, initialValue) {
+            const [storedValue, setStoredValue] = useState(() => {
+                try {
+                    const item = window.localStorage.getItem(key);
+                    return item ? JSON.parse(item) : initialValue;
+                } catch (error) { return initialValue; }
+            });
+            const setValue = value => {
+                try {
+                    const valueToStore = value instanceof Function ? value(storedValue) : value;
+                    setStoredValue(valueToStore);
+                    window.localStorage.setItem(key, JSON.stringify(valueToStore));
+                } catch (error) { console.error(error); }
+            };
+            return [storedValue, setValue];
+        }
+
+        // --- HELPER: Flatten Vocabulary ---
+        const getAllVocab = () => {
+            let all = [];
+            database.units.forEach(u => u.lessons.forEach(l => l.sections.forEach(s => {
+                if (s.type === 'vocabulary') s.items.forEach(item => all.push({ ...item, unitTitle: u.title, lessonTitle: l.title }));
+            })));
+            return all;
+        };
+        const globalVocab = getAllVocab();
+
+        // --- UI COMPONENTS ---
+        const Icon = ({ name, className }) => <i className={`ph ph-${name} ${className || ''}`}></i>;
+
+        const WordCard = ({ item, mode, isSaved, onToggleSave }) => {
+            const toggleReveal = (e) => {
+                if (mode === 'review') e.currentTarget.classList.toggle('revealed');
+            };
+
+            return (
+                <div className="bg-white border border-teal-100 shadow-sm rounded-xl p-6 hover:shadow-md transition-all relative overflow-hidden group">
+                    <div className="flex flex-col md:flex-row gap-6">
+                        {/* Cột trái: Từ vựng */}
+                        <div className="w-full md:w-1/3 shrink-0 relative">
+                            {/* Nút thả tim (Bookmark) */}
+                            <button 
+                                onClick={() => onToggleSave(item.word)} 
+                                className={`absolute right-0 top-0 p-2 rounded-full transition-colors ${isSaved ? 'text-red-500 bg-red-50 hover:bg-red-100' : 'text-ink-400 hover:bg-ink-100 hover:text-red-400'}`}
+                                title={isSaved ? "Bỏ lưu từ này" : "Lưu vào sổ tay"}
+                            >
+                                <Icon name="heart" className={`text-xl ${isSaved ? 'weight-fill' : ''}`} />
+                            </button>
+
+                            <div className="flex items-baseline gap-3 mb-2 pr-10">
+                                <h3 className="text-4xl font-bold font-zh text-ink-900 tracking-wide">{item.word}</h3>
+                            </div>
+                            <span className={`text-xl text-teal-600 font-medium block mb-3 blur-reveal`} onClick={toggleReveal}>{item.pinyin}</span>
+                            
+                            <span className="inline-block px-2.5 py-1 bg-ink-50 text-ink-600 rounded text-xs font-semibold mb-3 border border-ink-200">{item.type}</span>
+                            <p className={`text-[1.05rem] font-medium text-ink-800 mb-2 blur-reveal`} onClick={toggleReveal}>{item.meaning_vi}</p>
+                            <p className="text-sm text-ink-600 font-zh leading-relaxed bg-ink-50 p-2 rounded">{item.meaning_zh}</p>
+                        </div>
+                        
+                        {/* Cột phải: Ngữ cảnh */}
+                        <div className="w-full md:w-2/3">
+                            <div className="bg-teal-50 rounded-lg p-4 mb-4 border border-teal-100/50">
+                                <h4 className="text-xs font-bold text-teal-700 uppercase mb-2 flex items-center"><Icon name="info" className="mr-1" /> 语境用法</h4>
+                                <p className="text-sm text-ink-700 mb-1"><span className="font-semibold">Cách dùng:</span> {item.usage}</p>
+                                <p className="text-sm text-ink-700"><span className="font-semibold text-teal-700">Sắc thái:</span> {item.nuance}</p>
+                            </div>
+                            <div>
+                                <h4 className="text-xs font-bold text-ink-400 uppercase mb-3 flex items-center"><Icon name="chat-circle-text" className="mr-1" /> 例句</h4>
+                                <ul className="space-y-4">
+                                    {item.examples.map((ex, idx) => (
+                                        <li key={idx} className="pl-3 border-l-2 border-teal-300">
+                                            <p className="font-zh text-ink-900 text-lg mb-1">
+                                                {ex.zh}
+                                            </p>
+                                            <p className={`text-sm text-teal-700 font-medium mb-0.5 blur-reveal`} onClick={toggleReveal}>{ex.py}</p>
+                                            <p className={`text-sm text-ink-600 italic blur-reveal`} onClick={toggleReveal}>{ex.vi}</p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const SectionView = ({ section, mode, onSearchRequest, savedWords, toggleSavedWord }) => {
+            useEffect(() => {
+                document.querySelectorAll('.blur-reveal.revealed').forEach(el => el.classList.remove('revealed'));
+            }, [mode, section.id]);
+
+            const containerRef = useRef(null);
+            useEffect(() => {
+                if (section.type === 'text' && containerRef.current) {
+                    const handleWordClick = (e) => {
+                        const target = e.target.closest('.highlight-word');
+                        if (target && onSearchRequest) onSearchRequest(target.getAttribute('data-word'));
+                    };
+                    containerRef.current.addEventListener('click', handleWordClick);
+                    return () => { if(containerRef.current) containerRef.current.removeEventListener('click', handleWordClick); }
+                }
+            }, [section.id, onSearchRequest]);
+
+            if (section.type === 'pre-reading') {
+                return (
+                    <div className="max-w-3xl mx-auto">
+                        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-ink-200">
+                            <h2 className="text-2xl font-bold text-ink-900 flex items-center mb-6 pb-4 border-b border-ink-100 font-zh"><Icon name={section.icon} className="text-amber-500 mr-3 weight-fill" /> {section.title}</h2>
+                            <div className="space-y-4">
+                                {section.content.map((q, idx) => (
+                                    <div key={idx} className="flex gap-4 p-4 rounded-xl bg-ink-50 hover:bg-teal-50 transition-colors border border-transparent hover:border-teal-100">
+                                        <div className="text-teal-500 font-bold text-xl mt-0.5">Q.</div>
+                                        <p className="font-zh text-lg text-ink-800 leading-relaxed">{q}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (section.type === 'text') {
+                return (
+                    <div className="max-w-3xl mx-auto" ref={containerRef}>
+                        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-ink-200 text-content relative">
+                            <div dangerouslySetInnerHTML={{ __html: section.content }} />
+                        </div>
+                    </div>
+                );
+            }
+
+            if (section.type === 'vocabulary') {
+                return (
+                    <div className="max-w-4xl mx-auto">
+                        <div className="flex items-center justify-between mb-8 pb-4 border-b border-ink-200">
+                            <h2 className="text-2xl font-bold text-ink-900 flex items-center"><Icon name={section.icon} className="text-teal-600 mr-3 weight-fill" /> {section.title}</h2>
+                        </div>
+                        <div className="space-y-6">
+                            {section.items.map((item, idx) => (
+                                <WordCard key={idx} item={item} mode={mode} isSaved={savedWords.includes(item.word)} onToggleSave={toggleSavedWord} />
+                            ))}
+                        </div>
+                    </div>
+                );
+            }
+
+            if (section.type === 'grammar') {
+                return (
+                    <div className="max-w-4xl mx-auto">
+                        <div className="mb-8 pb-4 border-b border-ink-200">
+                            <h2 className="text-2xl font-bold text-ink-900 flex items-center"><Icon name={section.icon} className="text-teal-600 mr-3 weight-fill" /> {section.title}</h2>
+                        </div>
+                        <div className="space-y-6">
+                            {section.items.map((item, idx) => (
+                                <div key={idx} className="bg-white border border-ink-200 shadow-sm rounded-xl p-6">
+                                    <h3 className="text-xl font-bold text-teal-700 mb-3 font-zh">{item.structure}</h3>
+                                    <p className="text-ink-700 mb-5 leading-relaxed bg-surface p-4 rounded-lg border border-ink-100">{item.explanation}</p>
+                                    <div className="space-y-4 pl-4 border-l-2 border-teal-300">
+                                        {item.examples.map((ex, i) => (
+                                            <div key={i}>
+                                                <p className="font-zh font-medium text-ink-900 text-[1.05rem] mb-1">{ex.zh}</p>
+                                                <p className={`text-sm text-teal-600 font-medium mb-0.5 blur-reveal`} onClick={(e)=>{if(mode==='review')e.currentTarget.classList.toggle('revealed')}}>{ex.py}</p>
+                                                <p className={`text-sm text-ink-600 blur-reveal`} onClick={(e)=>{if(mode==='review')e.currentTarget.classList.toggle('revealed')}}>{ex.vi}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                );
+            }
+            return null;
+        };
+
+        // --- QUIZ COMPONENT (25 QUESTIONS FOR UNIT 2) ---
+        const QuizModal = ({ onClose, vocabData, updateStats }) => {
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [score, setScore] = useState(0);
+            const [answeredState, setAnsweredState] = useState(null);
+            
+            useEffect(() => {
+                if (vocabData.length < 10) { alert("Cần ít nhất 10 từ vựng để tạo bài kiểm tra tự động."); onClose(); return; }
+                
+                // Shuffle data to pick random words
+                const shuffledVocab = [...vocabData].sort(() => 0.5 - Math.random());
+                const generatedQuestions = [];
+
+                // 1. Generate 10 Câu trắc nghiệm nghĩa (Meaning)
+                for (let i = 0; i < 10 && i < shuffledVocab.length; i++) {
+                    const vocab = shuffledVocab[i];
+                    const wrongOpts = vocabData.filter(v => v.word !== vocab.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                    const options = [vocab.meaning_vi, ...wrongOpts.map(v => v.meaning_vi)].sort(() => 0.5 - Math.random());
+                    
+                    generatedQuestions.push({
+                        vocab, type: 'meaning', category: 'Trắc nghiệm nghĩa',
+                        text: `Nghĩa của từ <strong class="text-teal-700 font-zh mx-1 text-xl">${vocab.word}</strong> là gì?`,
+                        options: options,
+                        answerIdx: options.indexOf(vocab.meaning_vi)
+                    });
+                }
+
+                // 2. Generate 10 Câu điền từ (Fill in the blank)
+                const fillVocab = [...vocabData].sort(() => 0.5 - Math.random());
+                for (let i = 0; i < 10 && i < fillVocab.length; i++) {
+                    const vocab = fillVocab[i];
+                    if(!vocab.examples || vocab.examples.length === 0) continue;
+                    
+                    const exampleSentence = vocab.examples[0].zh;
+                    if(!exampleSentence.includes(vocab.word)) continue;
+
+                    const blanked = exampleSentence.replace(vocab.word, " _____ ");
+                    const wrongOpts = vocabData.filter(v => v.word !== vocab.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                    const options = [vocab.word, ...wrongOpts.map(v => v.word)].sort(() => 0.5 - Math.random());
+
+                    generatedQuestions.push({
+                        vocab, type: 'fill', category: 'Điền từ vào chỗ trống',
+                        text: `Chọn từ thích hợp điền vào chỗ trống:<br><span class="font-zh text-lg block mt-3 p-3 bg-ink-50 rounded border border-ink-200">${blanked}</span>`,
+                        options: options,
+                        answerIdx: options.indexOf(vocab.word)
+                    });
+                }
+
+                // 3. Generate 5 Câu phân biệt từ (Differentiation / Synonym check)
+                const diffVocab = [...vocabData].sort(() => 0.5 - Math.random());
+                for (let i = 0; i < 5 && i < diffVocab.length; i++) {
+                    const vocab = diffVocab[i];
+                    const wrongOpts = vocabData.filter(v => v.word !== vocab.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                    const options = [vocab.pinyin, ...wrongOpts.map(v => v.pinyin)].sort(() => 0.5 - Math.random());
+
+                    generatedQuestions.push({
+                        vocab, type: 'diff', category: 'Phân biệt cách đọc / Phiên âm',
+                        text: `Phiên âm chính xác của từ <strong class="text-teal-700 font-zh mx-1 text-xl">${vocab.word}</strong> (${vocab.meaning_vi}) là gì?`,
+                        options: options,
+                        answerIdx: options.indexOf(vocab.pinyin)
+                    });
+                }
+
+                setQuestions(generatedQuestions);
+            }, [vocabData, onClose]);
+
+            const handleAnswer = (idx) => {
+                if (answeredState) return;
+                const isCorrect = idx === questions[currentIndex].answerIdx;
+                setAnsweredState({ selectedIdx: idx, isCorrect });
+                if (isCorrect) setScore(s => s + 1);
+            };
+
+            const handleNext = () => {
+                if (currentIndex === questions.length - 1) {
+                    updateStats(score + (answeredState.isCorrect ? 1 : 0), questions.length);
+                }
+                setAnsweredState(null);
+                setCurrentIndex(i => i + 1);
+            };
+
+            if (questions.length === 0) return null;
+            const isFinished = currentIndex >= questions.length;
+
+            return (
+                <div className="fixed inset-0 bg-ink-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+                    <div className="bg-white rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+                        <div className="h-16 px-6 bg-teal-50 border-b border-teal-100 flex items-center justify-between shrink-0">
+                            <h2 className="font-bold text-teal-800 text-lg flex items-center"><Icon name="pencil-simple" className="mr-2" /> Luyện tập HSK Tổng hợp (25 Câu)</h2>
+                            <button onClick={onClose} className="text-ink-400 hover:text-ink-800"><Icon name="x" className="text-xl weight-bold" /></button>
+                        </div>
+                        <div className="p-6 md:p-8 flex-1 overflow-y-auto">
+                            {isFinished ? (
+                                <div className="text-center py-10">
+                                    <Icon name="trophy" className="text-6xl text-amber-400 mb-4 weight-fill mx-auto" />
+                                    <h2 className="text-2xl font-bold text-ink-900 mb-2">Hoàn thành xuất sắc!</h2>
+                                    <p className="text-lg text-ink-600 mb-8">Điểm của bạn: <strong className="text-teal-600 text-2xl">{score}/{questions.length}</strong></p>
+                                    <button onClick={onClose} className="px-6 py-3 bg-teal-600 text-white rounded-xl font-medium hover:bg-teal-700 transition-colors">Đóng cửa sổ</button>
+                                </div>
+                            ) : (
+                                <div>
+                                    <div className="w-full bg-ink-100 rounded-full h-2 mb-2"><div className="bg-teal-500 h-2 rounded-full transition-all duration-300" style={{width: `${(currentIndex / questions.length) * 100}%`}}></div></div>
+                                    <div className="flex justify-between items-center mb-6">
+                                        <p className="text-xs font-bold text-ink-400 uppercase tracking-wide">Câu hỏi {currentIndex + 1} / {questions.length}</p>
+                                        <span className="text-xs font-bold text-teal-600 bg-teal-50 px-2 py-1 rounded border border-teal-100">{questions[currentIndex].category}</span>
+                                    </div>
+                                    <h3 className="text-xl text-ink-900 mb-8 leading-relaxed" dangerouslySetInnerHTML={{__html: questions[currentIndex].text}}></h3>
+                                    <div className="space-y-3">
+                                        {questions[currentIndex].options.map((opt, idx) => {
+                                            let btnClass = "w-full text-left p-4 rounded-xl border-2 font-medium transition-all ";
+                                            if (!answeredState) btnClass += "border-ink-100 hover:border-teal-500 hover:bg-teal-50 text-ink-700";
+                                            else {
+                                                if (idx === questions[currentIndex].answerIdx) btnClass += "border-green-500 bg-green-50 text-green-700";
+                                                else if (idx === answeredState.selectedIdx) btnClass += "border-red-500 bg-red-50 text-red-700";
+                                                else btnClass += "border-ink-100 text-ink-400 opacity-50";
+                                            }
+                                            return <button key={idx} disabled={!!answeredState} onClick={() => handleAnswer(idx)} className={btnClass}><span className={questions[currentIndex].type === 'fill' ? 'font-zh text-lg' : ''}>{opt}</span></button>
+                                        })}
+                                    </div>
+                                    {answeredState && (
+                                        <div className="mt-8 flex justify-end">
+                                            <button onClick={handleNext} className="px-6 py-3 bg-ink-900 text-white rounded-xl font-medium hover:bg-ink-800 transition-colors flex items-center">{currentIndex === questions.length - 1 ? 'Xem kết quả' : 'Tiếp theo'} <Icon name="arrow-right" className="ml-2" /></button>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // --- MAIN APP ---
+        const App = () => {
+            const [sidebarOpen, setSidebarOpen] = useState(false);
+            const [activeSectionId, setActiveSectionId] = useState(database.units[0].lessons[0].sections[0].id);
+            const [learningMode, setLearningMode] = useState('reading');
+            const [searchQuery, setSearchQuery] = useState('');
+            const [quizOpen, setQuizOpen] = useState(false);
+            const [viewingSaved, setViewingSaved] = useState(false);
+
+            // Local Storage States
+            const [savedWords, setSavedWords] = useLocalStorage('hsk_saved_words', []);
+            const [userStats, setUserStats] = useLocalStorage('hsk_user_stats', { testsTaken: 0, totalScore: 0 });
+
+            const toggleSavedWord = useCallback((word) => {
+                setSavedWords(prev => prev.includes(word) ? prev.filter(w => w !== word) : [...prev, word]);
+            }, [setSavedWords]);
+
+            const handleQuizFinish = (score, total) => {
+                setUserStats(prev => ({ testsTaken: prev.testsTaken + 1, totalScore: prev.totalScore + score }));
+            };
+
+            // Derivations
+            const searchResults = useMemo(() => {
+                if (!searchQuery.trim()) return [];
+                const q = searchQuery.toLowerCase().trim();
+                return globalVocab.filter(item => item.word.includes(q) || item.pinyin.toLowerCase().includes(q) || item.meaning_vi.toLowerCase().includes(q));
+            }, [searchQuery]);
+
+            const savedVocabObjects = useMemo(() => globalVocab.filter(v => savedWords.includes(v.word)), [savedWords]);
+
+            let activeSection = null, activeLesson = null, activeUnit = null;
+            database.units.forEach(unit => unit.lessons.forEach(lesson => lesson.sections.forEach(sec => {
+                if (sec.id === activeSectionId) { activeSection = sec; activeLesson = lesson; activeUnit = unit; }
+            })));
+
+            const handleNavClick = (secId) => { setActiveSectionId(secId); setSearchQuery(''); setViewingSaved(false); setSidebarOpen(false); };
+
+            return (
+                <div className={`flex h-screen bg-surface mode-${learningMode}`}>
+                    {sidebarOpen && <div className="fixed inset-0 bg-ink-900/50 z-20 lg:hidden backdrop-blur-sm" onClick={() => setSidebarOpen(false)}></div>}
+
+                    {/* SIDEBAR */}
+                    <aside className={`fixed lg:static inset-y-0 left-0 w-80 bg-white border-r border-ink-200 z-30 transform transition-transform duration-300 flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+                        <div className="h-16 flex items-center justify-between px-6 border-b border-ink-100 shrink-0 bg-white">
+                            <div className="flex items-center"><Icon name="book-bookmark" className="text-teal-600 text-2xl mr-3 weight-fill" /><h1 className="font-bold text-ink-900 text-lg tracking-tight">顶石中文</h1></div>
+                        </div>
+
+                        <div className="p-4 border-b border-ink-100 bg-ink-50 shrink-0">
+                            <div className="relative">
+                                <Icon name="magnifying-glass" className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
+                                <input type="text" value={searchQuery} onChange={(e) => {setSearchQuery(e.target.value); setViewingSaved(false);}} placeholder="Tra cứu từ vựng..." className="w-full pl-9 pr-8 py-2.5 bg-white border border-ink-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all text-ink-900 shadow-sm" />
+                                {searchQuery && <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700"><Icon name="x-circle" className="text-lg weight-fill" /></button>}
+                            </div>
+                        </div>
+
+                        <div className="flex-1 overflow-y-auto py-4">
+                            {database.units.map(unit => (
+                                <div key={unit.id} className="mb-6">
+                                    <div className="px-6 mb-3 text-xs font-bold text-ink-400 uppercase tracking-wider">{unit.title}</div>
+                                    {unit.lessons.map(lesson => (
+                                        <div key={lesson.id} className="mb-4">
+                                            <div className="px-6 py-2 flex items-start gap-2"><Icon name="folder-open" className="text-ink-400 mt-0.5 text-lg shrink-0 weight-fill" /><h3 className="font-bold text-ink-800 text-sm leading-tight font-zh">{lesson.title}</h3></div>
+                                            <ul className="mt-1 space-y-0.5 relative before:absolute before:left-[1.8rem] before:top-0 before:bottom-0 before:w-px before:bg-ink-100">
+                                                {lesson.sections.map(section => (
+                                                    <li key={section.id} className="relative">
+                                                        <button onClick={() => handleNavClick(section.id)} className={`w-full flex items-center pl-12 pr-6 py-2.5 text-sm transition-all relative ${activeSectionId === section.id && !searchQuery && !viewingSaved ? 'bg-teal-50 text-teal-700 font-semibold' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900'}`}>
+                                                            {activeSectionId === section.id && !searchQuery && !viewingSaved && <div className="absolute left-[1.8rem] top-0 bottom-0 w-0.5 bg-teal-500 z-10"></div>}
+                                                            <Icon name={section.icon} className={`text-base mr-3 ${activeSectionId === section.id && !searchQuery && !viewingSaved ? 'text-teal-600 weight-fill' : 'text-ink-400'}`} />
+                                                            <span className="truncate">{section.title}</span>
+                                                        </button>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Gamification & Personalization Bottom Bar */}
+                        <div className="p-4 border-t border-ink-200 bg-ink-50 shrink-0 space-y-3">
+                            <button onClick={() => {setViewingSaved(true); setSearchQuery(''); setActiveSectionId(null); setSidebarOpen(false);}} className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl border transition-colors ${viewingSaved ? 'bg-red-50 border-red-200 text-red-700' : 'bg-white border-ink-200 text-ink-700 hover:border-red-200 hover:text-red-600'}`}>
+                                <div className="flex items-center text-sm font-medium"><Icon name="heart" className="mr-2 text-lg weight-fill text-red-400" /> Sổ tay từ vựng</div>
+                                <span className="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">{savedWords.length}</span>
+                            </button>
+                            <div className="flex items-center justify-between px-2 text-xs text-ink-500">
+                                <span><Icon name="medal" className="mr-1 text-amber-500 weight-fill" /> Test: {userStats.testsTaken}</span>
+                                <span>Điểm: {userStats.totalScore}</span>
+                            </div>
+                        </div>
+                    </aside>
+
+                    {/* MAIN CONTENT AREA */}
+                    <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative bg-surface">
+                        <header className="h-16 bg-white border-b border-ink-200 flex items-center justify-between px-4 lg:px-8 shrink-0 shadow-sm z-10">
+                            <div className="flex items-center">
+                                <button className="lg:hidden p-2 -ml-2 mr-2 text-ink-600 rounded-md hover:bg-ink-100" onClick={() => setSidebarOpen(true)}><Icon name="list" className="text-2xl" /></button>
+                                {searchQuery ? (
+                                    <div className="text-sm font-medium text-teal-700 flex items-center bg-teal-50 px-3 py-1.5 rounded-md border border-teal-100"><Icon name="magnifying-glass" className="mr-2" /> Kết quả tìm kiếm</div>
+                                ) : viewingSaved ? (
+                                    <div className="text-sm font-medium text-red-700 flex items-center bg-red-50 px-3 py-1.5 rounded-md border border-red-100"><Icon name="heart" className="mr-2 weight-fill" /> Sổ tay của tôi</div>
+                                ) : (
+                                    <div className="hidden sm:flex items-center text-sm text-ink-500 bg-ink-50 px-3 py-1.5 rounded-md border border-ink-100">
+                                        <span className="truncate max-w-[150px] font-medium">{activeUnit?.title.split(' ')[0]}</span><Icon name="caret-right" className="mx-2 text-xs text-ink-400" /><span className="truncate max-w-[200px] text-ink-700 font-zh">{activeLesson?.title.split('：')[0]}</span>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="flex gap-2">
+                                <div className="flex bg-ink-100/80 p-1 rounded-lg border border-ink-200">
+                                    <button onClick={() => setLearningMode('reading')} className={`px-3 lg:px-4 py-1.5 text-xs lg:text-sm font-medium rounded-md transition-all flex items-center ${learningMode === 'reading' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700'}`}>Đọc</button>
+                                    <button onClick={() => setLearningMode('learning')} className={`px-3 lg:px-4 py-1.5 text-xs lg:text-sm font-medium rounded-md transition-all flex items-center ${learningMode === 'learning' ? 'bg-white text-teal-700 shadow-sm border-teal-100' : 'text-ink-500 hover:text-ink-700'}`}>Học</button>
+                                    <button onClick={() => setLearningMode('review')} className={`px-3 lg:px-4 py-1.5 text-xs lg:text-sm font-medium rounded-md transition-all flex items-center ${learningMode === 'review' ? 'bg-white text-amber-600 shadow-sm border-amber-100' : 'text-ink-500 hover:text-ink-700'}`}>Ôn tập</button>
+                                </div>
+                                <button onClick={() => setQuizOpen(true)} className="hidden lg:flex px-4 py-1.5 bg-teal-600 text-white text-sm font-medium rounded-lg hover:bg-teal-700 transition-colors items-center shadow-sm">
+                                    <Icon name="pencil-simple" className="mr-2 text-base" /> Kiểm tra HSK
+                                </button>
+                            </div>
+                        </header>
+
+                        <div className="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12 pb-32">
+                            {searchQuery ? (
+                                <div className="max-w-4xl mx-auto">
+                                    <h2 className="text-xl font-bold text-ink-900 mb-6 pb-4 border-b border-ink-200">Tìm thấy <span className="text-teal-600">{searchResults.length}</span> kết quả cho "{searchQuery}"</h2>
+                                    {searchResults.length > 0 ? (
+                                        <div className="space-y-6">{searchResults.map((item, idx) => <WordCard key={idx} item={item} mode={learningMode} isSaved={savedWords.includes(item.word)} onToggleSave={toggleSavedWord} />)}</div>
+                                    ) : (<div className="text-center py-20 text-ink-400"><Icon name="ghost" className="text-6xl mb-4 weight-fill opacity-50 mx-auto" /><p className="text-lg">Không tìm thấy từ vựng.</p></div>)}
+                                </div>
+                            ) : viewingSaved ? (
+                                <div className="max-w-4xl mx-auto">
+                                    <h2 className="text-xl font-bold text-ink-900 mb-6 pb-4 border-b border-ink-200 flex items-center"><Icon name="heart" className="text-red-500 mr-2 weight-fill" /> Từ vựng đã lưu ({savedVocabObjects.length})</h2>
+                                    {savedVocabObjects.length > 0 ? (
+                                        <div className="space-y-6">{savedVocabObjects.map((item, idx) => <WordCard key={idx} item={item} mode={learningMode} isSaved={true} onToggleSave={toggleSavedWord} />)}</div>
+                                    ) : (<div className="text-center py-20 text-ink-400"><Icon name="bookmark-simple" className="text-6xl mb-4 weight-light opacity-50 mx-auto" /><p className="text-lg">Bạn chưa lưu từ vựng nào.</p></div>)}
+                                </div>
+                            ) : (
+                                activeSection ? (
+                                    <SectionView section={activeSection} mode={learningMode} onSearchRequest={setSearchQuery} savedWords={savedWords} toggleSavedWord={toggleSavedWord} />
+                                ) : (<div className="h-full flex items-center justify-center text-ink-400">Chọn một mục từ menu</div>)
+                            )}
+                        </div>
+                    </main>
+
+                    {quizOpen && <QuizModal vocabData={globalVocab} onClose={() => setQuizOpen(false)} updateStats={handleQuizFinish} />}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
